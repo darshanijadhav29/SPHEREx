@@ -13,7 +13,7 @@ matrixSize = size(gainMatrix);
 dataType = class(gainMatrix);
 
 disp(matrixSize);
-disp(dataType);
+disp(dataType, "\n\n");
 %% 
 minimumValue = min(gainMatrix(:));
 maximumValue = max(gainMatrix(:));
@@ -30,21 +30,21 @@ fprintf("Median Value:- %.6f\n\n", medianValue)
 %% 
 standardDeviation = std(gainMatrix(:));
 
-fprintf("Standard Deviation:- %.6f\n", standardDeviation)
+fprintf("Standard Deviation:- %.6f\n\n", standardDeviation)
 %% 
 percentiles = [0 1 5 25 50 75 95 99 99.9 100];
 
 percentileValues = prctile(gainMatrix(:), percentiles);
 
 for i = 1:length(percentiles)
-    fprintf("%.1f Percentile: %.6f\n", percentiles(i), percentileValues(i));
+    fprintf("%.1f Percentile: %.6f\n\n", percentiles(i), percentileValues(i));
 end
 %% 
 negativeCount = sum(gainMatrix(:) < 0);
 largePositiveCount = sum(gainMatrix(:) > 1);
 
 fprintf("Negative Values:- %d\n", negativeCount);
-fprintf("Values Above 1:- %d\n", largePositiveCount);
+fprintf("Values Above 1:- %d\n\n", largePositiveCount);
 %% 
 minimumIndex = find(gainMatrix == minimumValue, 1);
 maximumIndex = find(gainMatrix == maximumValue, 1);
@@ -85,7 +85,7 @@ maximumRegion = gainMatrix(max(1,maximumRow-2):min(2040,maximumRow+2), ...
 fprintf("\nRegion Around Minimum:-\n");
 disp(minimumRegion);
 
-fprintf("\nRegion Around Maximum:-\n");
+fprintf("\nRegion Around Maximum:-\n\n");
 disp(maximumRegion);
 %% 
 extremeMask = gainMatrix < 0 | gainMatrix > 1;
