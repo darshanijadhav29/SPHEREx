@@ -12,8 +12,8 @@ matrixSize = size(gainMatrix);
 
 dataType = class(gainMatrix);
 
-disp(matrixSize);
-disp(dataType, "\n\n");
+fprintf("%.6f\n",matrixSize);
+fprintf("%.6f\n",dataType, "\n\n");
 %% 
 minimumValue = min(gainMatrix(:));
 maximumValue = max(gainMatrix(:));
