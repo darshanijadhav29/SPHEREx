@@ -84,4 +84,81 @@ fileList = dir(fullfile(folderPath,"abs_gain_matrix_D*_spx_cal-agm-v8-2026-191.f
     grid on;
     %% 
 
-    
+    allValues = [];
+
+    for k = 1:6
+        allValues = [allValues; gainMatrices{k}(:)];
+    end
+
+    lowerLimit = prctile(allValues, 0.5);
+    upperLimit = prctile(allValues, 99.5);
+    %% 
+
+    figure;
+
+    tiledlayout(2, 3);
+
+    for k = 1:6
+
+        data = gainMatrices{k}(:);
+
+        data = data(data >= lowerLimit & data <= upperLimit);
+
+        nexttile;
+
+        histogram(data, 100, "Normalization", "probability");
+
+        xlim([lowerLimit upperLimit]);
+
+        title("Detector D" + k);
+        xlabel("Gain Value");
+        ylabel("Probability");
+
+        grid on;
+
+    end
+
+    sgtitle("Gain matrix Comparison Across Six Detectors");
+    %% 
+
+    figure;
+
+    hold on;
+
+    colors = [
+        0.0000 0.4470 0.7410
+        0.8500 0.3250 0.0980
+        0.9290 0.6940 0.1250
+        0.4940 0.1840 0.5560
+        0.4660 0.6740 0.1880
+        0.3010 0.7450 0.9330
+        ];
+
+    binEdges = linspace(lowerLimit, upperLimit, 150);
+
+    for k = 1:6
+
+        data = gainMatrices{k}(:);
+
+        data = data(data >= lowerLimit & data <= upperLimit);
+
+        histogram(data, binEdges, ...
+            "Normalization", "probability", ...
+            "DisplayStyle", "stairs", ...
+            "EdgeColor", colors(k,:), ...
+            "LineWidth", 1.5);
+
+    end
+
+    hold off;
+
+    xlabel("Gain Value");
+    ylabel("Probability");
+
+    title("Gain matrix Comparison Across Six Detectors");
+
+    legend("D1", "D2", "D3", "D4", "D5", "D6", ...
+        "Location", "best");
+
+    grid on;
+    box on;
