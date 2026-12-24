@@ -165,4 +165,4 @@ for k = 5:6
 
 end
 
-sgtitle("Difference Distributions: D5 and D6");
+sgtitle("Difference Distributions: D5 and D6"); 
