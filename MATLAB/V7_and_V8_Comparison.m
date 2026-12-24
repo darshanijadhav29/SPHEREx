@@ -138,3 +138,31 @@ for k = 1:6
 end
 
 sgtitle("Absolute Gain Difference: V8 - V7");
+
+%%
+
+figure;
+
+tiledlayout(1, 2);
+
+for k = 5:6
+
+    difference = gainV8{k} - gainV7{k};
+
+    limit = prctile(abs(difference(:)), 99);
+
+    difference = difference(abs(difference) <= limit);
+
+    nexttile;
+
+    histogram(difference, 100);
+
+    title("Detector D" + k);
+    xlabel("V8 - V7");
+    ylabel("Number of Pixels");
+
+    grid on;
+
+end
+
+sgtitle("Difference Distributions: D5 and D6");
