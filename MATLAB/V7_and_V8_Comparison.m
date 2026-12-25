@@ -148,11 +148,9 @@ tiledlayout(1, 2);
 for k = 5:6
 
     difference = gainV8{k} - gainV7{k};
-
     limit = prctile(abs(difference(:)), 99);
 
     difference = difference(abs(difference) <= limit);
-
     nexttile;
 
     histogram(difference, 100);
@@ -164,5 +162,4 @@ for k = 5:6
     grid on;
 
 end
-
 sgtitle("Difference Distributions: D5 and D6"); 
