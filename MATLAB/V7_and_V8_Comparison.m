@@ -160,7 +160,6 @@ for k = 5:6
     ylabel("Number of Pixels");
 
     grid on;
-    box on;
 
 end
 sgtitle("Difference Distributions: D5 and D6");
